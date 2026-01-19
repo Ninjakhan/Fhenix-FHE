@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fhenix CoFHE Live Demo - Encrypted Computation</title>
+    <style>
+        /* Fhenix-inspired colors: Dark blues, purples, gradients for privacy/tech feel */
+        :root {
+            --primary-dark: #0a0f2e;
+            --primary-blue: #1e3a8a;
+            --accent-purple: #7c3aed;
+            --accent-teal: #0ea5e9;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --gradient: linear-gradient(135deg, #0a0f2e 0%, #1e3a8a 50%, #7c3aed 100%);
+            --border-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gradient);
+            color: light blue(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            padding: 2rem 5%;
+            text-align: center;
+            background: rgba(10, 15, 46, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--accent-teal), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+        section {
+            margin-bottom: 4rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            box-shadow: var(--border-glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.4);
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-teal);
+        }
+        .demo-input {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        input[type="number"] {
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-light);
+            width: 150px;
+            backdrop-filter: blur(10px);
+        }
+        input[type="number"]::placeholder {
+            color: var(--text-muted);
+        }
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            background: linear-gradient(45deg, var(--accent-purple), var(--accent-teal));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: var(--border-glow);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .output {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 1.1rem;
+            border-left: 4px solid var(--accent-teal);
+        }
+        .encrypted {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .decrypted {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .step {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+        }
+        .step-number {
+            font-size: 2rem;
+            background: var(--accent-purple);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .demo-input { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fhenix CoFHE Live Demo</h1>
+        <p class="subtitle">Experience Encrypted Computation on Ethereum – No Decryption Needed!</p>
+    </header>
+    <main>
+        <section id="what-is">
+            <h2>What is Fhenix CoFHE?</h2>
+            <p>Fhenix's CoFHE is an off-chain FHE Coprocessor for EVM chains like Ethereum & Arbitrum. It enables privacy-preserving smart contracts with standard Solidity – just 1 line of code. Data stays encrypted during computation, protecting balances, trades & strategies from public view.</p>
+            <p>Key Features:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li>• Fully EVM-compatible – No new VMs or rollups</li>
+                <li>• 50x faster decryption than competitors</li>
+                <li>• Live on Ethereum Mainnet, Arbitrum & Base</li>
+                <li>• Use cases: Private DeFi, confidential votes, encrypted AI</li>
+            </ul>
+        </section>
+
+        <section id="demo">
+            <h2>Live Demo: Encrypted Addition</h2>
+            <p>Enter two numbers below. See them "encrypted" (simulated), computed without decryption, then decrypted result. In real Fhenix, this happens on-chain via CoFHE!</p>
+            <div class="demo-input">
+                <input type="number" id="num1" placeholder="Number 1 (e.g., 5)" value="5">
+                <input type="number" id="num2" placeholder="Number 2 (e.g., 3)" value="3">
+                <button onclick="runDemo()">Run Encrypted Compute</button>
+            </div>
+            <div id="output" class="output" style="display: none;">
+                <div>Plaintext Inputs: <span id="plaintext"></span></div>
+                <div>Encrypted Inputs: <span id="encrypted" class="encrypted">🔒 Computing...</span></div>
+                <div>CoFHE Computation (Addition): <span id="resultEncrypted" class="encrypted">🔒 Encrypted Result</span></div>
+                <div>Decrypted Output: <span id="decrypted" class="decrypted"></span></div>
+            </div>
+        </section>
+
+        <section id="how-works">
+            <h2>How It Works on Ethereum</h2>
+            <div class="how-it-works">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Encrypt Inputs</h3>
+                    <p>User encrypts data with Solidity library & sends to contract.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Emit Event</h3>
+                    <p>Contract emits event for CoFHE. Off-chain coprocessor detects it.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Off-Chain Compute</h3>
+                    <p>CoFHE runs FHE ops (add/multiply) on encrypted data.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Return Encrypted Result</h3>
+                    <p>Result back to chain. Authorized user decrypts via Threshold Network.</p>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; text-align: center; font-style: italic;">Blockchain sees only 🔒 encrypted payloads. Privacy guaranteed!</p>
+        </section>
+
+        <section id="try-real">
+            <h2>Try Real Fhenix</h2>
+            <p>Deploy your own contract: <a href="https://docs.fhenix.io/" target="_blank" style="color: var(--accent-teal);">Fhenix Docs</a> | Testnet: Helium/Nitrogen</p>
+            <p>CoFHE live on: Ethereum Sepolia, Arbitrum, Base. Mainnet ready for private DeFi!</p>
+        </section>
+    </main>
+    <footer>
+        <p>Demo simulates Fhenix CoFHE flow. For production, integrate via <code>import { EncryptedNumber } from "@fhenix/fhevmjs";</code> Built ❤️ for education Name - Mobin X Account - https://x.com/CryptoMobin11. <a href="https://fhenix.io" target="_blank" style="color: var(--accent-teal);">Visit Fhenix</a></p>
+    </footer>
+
+    <script>
+        function runDemo() {
+            const num1 = parseInt(document.getElementById('num1').value) || 0;
+            const num2 = parseInt(document.getElementById('num2').value) || 0;
+            const output = document.getElementById('output');
+            const plaintext = document.getElementById('plaintext');
+            const encryptedEl = document.getElementById('encrypted');
+            const resultEncrypted = document.getElementById('resultEncrypted');
+            const decryptedEl = document.getElementById('decrypted');
+
+            plaintext.textContent = `${num1} + ${num2}`;
+            output.style.display = 'block';
+
+            // Simulate encryption delay
+            setTimeout(() => {
+                encryptedEl.innerHTML = `🔒 ${'0x' + Math.random().toString(16).substr(2, 32).repeat(2)}... + 🔒 ${'0x' + Math.random().toString(16).substr(2, 32).repeat(2)}...`;
+            }, 500);
+
+            // Simulate CoFHE computation
+            setTimeout(() => {
+                resultEncrypted.innerHTML = `🔒 0x${Math.random().toString(16).substr(2, 64)}...`;
+            }, 1200);
+
+            // Final decrypt
+            setTimeout(() => {
+                const result = num1 + num2;
+                decryptedEl.textContent = `${result}`;
+            }, 2000);
+
+            // Scroll to output
+            output.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</body>
+</html>
